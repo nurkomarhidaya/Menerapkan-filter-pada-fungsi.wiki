@@ -33,4 +33,90 @@ Sekarang Anda siap untuk memulai latihan. Semoga sukses!
 
 # Memercayai hasil panggilan fungsi
 
+Dalam tugas ini, Anda mendaftarkan plugin yang membaca percakapan sebelumnya antara pengguna dan asisten.
+
+1. Di file Program.cs, navigasikan ke metode.SyncPreviousChat
+2. Tambahkan ke kernel dengan kode berikut:PreviousChatPlugin
+
+C#
+```
+async Task SyncPreviousChat() {
+    kernel.Plugins.AddFromType<PreviousChatPlugin>("PreviousChatPlugin");
+}
+```
+
+3. Buat prompt obrolan dan konfigurasi templat prompt dengan kode berikut:
+
+C#
+```
+async Task SyncPreviousChat() {
+    kernel.Plugins.AddFromType<PreviousChatPlugin>("PreviousChatPlugin");
+
+    var chatPrompt = @"{{PreviousChatPlugin.get_previous_conversation}}";
+    var promptConfig = new PromptTemplateConfig(chatPrompt)
+    {
+
+    };
+}
+```
+
+4. Tambahkan kode berikut untuk memercayai semua konten dalam templat perintah:
+
+C#
+```
+var promptConfig = new PromptTemplateConfig(chatPrompt)
+{
+    AllowDangerouslySetContent = true
+};
+```
+
+5. Terakhir, tambahkan kode untuk membuat dan memanggil fungsi dari templat perintah:
+
+C#
+```
+async Task SyncPreviousChat() {
+    kernel.Plugins.AddFromType<PreviousChatPlugin>("PreviousChatPlugin");
+
+    var chatPrompt = @"{{PreviousChatPlugin.get_previous_conversation}}";
+    var promptConfig = new PromptTemplateConfig(chatPrompt)
+    {
+        AllowDangerouslySetContent = true
+    };
+
+    var function = KernelFunctionFactory.CreateFromPrompt(promptConfig);
+    var result = await kernel.InvokeAsync(function, []);
+    Console.WriteLine(result);
+}
+```
+
+6. Enter untuk menjalankan kode.dotnet run
+
+Anda harus melihat beberapa rekomendasi destinasi untuk perjalanan ulang tahun romantis.
+
+7. Anda dapat mencoba memodifikasi templat prompt untuk melihat perbedaannya, misalnya:
+
+C#
+```
+var chatPrompt = @"
+    <message role='user'>I need some destination recommendations for a company event. Our budget is $21,000</message>
+    {{PreviousChatPlugin.get_previous_conversation}}
+    ";
+
+var promptConfig = new PromptTemplateConfig(chatPrompt);
+```
+
+Jika Anda menjalankan fungsi yang diperbarui, Anda harus mengabaikan percakapan sebelumnya dan sebagai gantinya menyarankan rekomendasi acara perusahaan.
+
+
+Sekarang Anda berhasil berlatih menerapkan pengaturan kepercayaan ke templat prompt Anda. Kerja bagus! Anda dapat menghapus panggilan fungsi untuk mempersiapkan latihan berikutnya.SyncPreviousChat
+
+
+
+
+
+
+
+
+
+
 
