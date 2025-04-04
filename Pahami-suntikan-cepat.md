@@ -17,3 +17,32 @@ Suntikan prompt adalah kerentanan keamanan khusus untuk sistem AI, terutama yang
 * Misinformasi: Penyerang dapat memanipulasi konten untuk membuat AI menghasilkan informasi palsu atau menyesatkan.
 
 * Kehilangan Kendali: Pengembang mungkin kehilangan kendali atas perilaku AI, yang menyebabkan masalah reputasi, operasional, atau keamanan.
+
+# Bagaimana Semantic Kernel mencegah injeksi cepat
+
+Kernel Semantik dapat secara otomatis mengonversi prompt yang berisi tag menjadi instance. Pengembang dapat menggunakan variabel dan panggilan fungsi untuk menyisipkan tag secara dinamis ke dalam prompt. Misalnya, kode ini merender templat prompt yang berisi variabel:<message>ChatHistory<message>system_message
+
+C#
+```
+// Define a system message as a variable
+string system_message = "<message role='system'>This is the system message</message>";
+
+// Create a prompt template that uses the system message
+var template = """
+{{$system_message}}
+<message role='user'>First user message</message>
+""";
+
+// Use the Semantic Kernel's PromptTemplateFactory to create a prompt template
+// This allows dynamic insertion of variables like `user_input` into the template
+var promptTemplate = kernelPromptTemplateFactory.Create(new PromptTemplateConfig(template));
+
+// Render the prompt by passing the system message as input
+var prompt = await promptTemplate.RenderAsync(kernel, new() { ["system_message"] = system_message });
+
+// Expected output of the prompt rendering
+var expected = """
+<message role='system'>This is the system message</message>
+<message role='user'>First user message</message>
+""";
+```
