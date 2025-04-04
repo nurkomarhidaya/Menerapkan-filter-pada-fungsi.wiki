@@ -78,8 +78,26 @@ Untuk mengintegrasikan salah satu filter fungsi, Anda dapat menggunakan metode b
 
 * Injeksi Ketergantungan:
 
+Tambahkan fungsi ke layanan KernelBuilder:
+
+C#
+```
+builder.Services.AddSingleton<IFunctionInvocationFilter, LoggingFilter>();
+```
 
 * Properti Kernel:
+
+Tambahkan fungsi ke daftar kernel:FunctionInvocationFilters
+
+C#
+```
+kernel.FunctionInvocationFilters.Add(new LoggingFilter(logger));
+```
+
+Selalu panggil delegasi di filter fungsi Anda untuk mengizinkan filter berikutnya atau operasi utama dijalankan. Melewati langkah ini akan memblokir operasi.next
+
+Dengan mengintegrasikan filter ini dengan cermat, Anda dapat meningkatkan fungsionalitas dan keamanan implementasi Kernel Semantik Anda, selaras dengan praktik terbaik untuk pengembangan AI yang bertanggung jawab.
+
 
 
 
