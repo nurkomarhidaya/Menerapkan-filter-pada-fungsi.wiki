@@ -19,3 +19,9 @@ Dalam modul ini, Anda mempelajari cara menggabungkan fungsi dan prompt dengan Se
 * Akses ke Azure OpenAI Services.
 * Pengalaman menggunakan Semantic Kernel SDK untuk membuat perintah.
 
+![image](https://github.com/user-attachments/assets/06b0b0ea-cc10-4970-9825-41baa491bf38)
+
+# Ringkasan
+
+Dalam modul ini, Anda mempelajari bagaimana Semantic Kernel SDK secara otomatis mengkodekan input untuk mencegah serangan injeksi prompt. Anda mempelajari cara secara eksplisit mempercayai input tertentu dan cara menerapkan filter ke fungsi saat dipanggil. Kerja bagus!
+
